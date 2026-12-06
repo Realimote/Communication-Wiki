@@ -14,28 +14,32 @@ lesson: "prep-frequency-response"
 
 ## 把复指数代进卷积
 
-换一种卷积写法 ∫ h(τ)x(t−τ)dτ。输入 exp(j2πft) 时，输出积分里的 exp(j2πft) 可提到积分外，余下恰为 h 的傅里叶变换。在频域，复数 H(f) 单独作用在每个频率。
+换一种卷积写法 $\int h(\tau)x(t-\tau)\,d\tau$。输入 $\exp(j2\pi ft)$ 时，输出积分里的 $\exp(j2\pi ft)$ 可提到积分外，余下恰为 h 的傅里叶变换。在频域，复数 $H(f)$ 单独作用在每个频率。
 
-<pre class="equation">H(f)=∫ h(τ)exp(−j2πfτ)dτ
-x(t)=exp(j2πft) 时，y(t)=H(f)exp(j2πft)
-任意适用的输入满足 Y(f)=H(f)X(f)</pre>
+$$
+\begin{aligned}
+H(f) &= \int h(\tau)\exp(-j2\pi f\tau)\,d\tau \\
+x(t) &= \exp(j2\pi ft) \quad \Longrightarrow\quad y(t) = H(f)\exp(j2\pi ft) \\
+Y(f) &= H(f)X(f) \quad \text{（任意适用的输入）}
+\end{aligned}
+$$
 
 ## 幅度、相位和功率各看什么
 
-|H(f)| 是振幅比，arg H(f) 是相移，|H(f)|² 是功率比。若系统的 h 为实数，正负频率响应互为共轭，对实余弦可直接写成 |H(f)|cos(2πft+arg H(f))。
+$|H(f)|$ 是振幅比，$\arg H(f)$ 是相移，$|H(f)|^2$ 是功率比。若系统的 h 为实数，正负频率响应互为共轭，对实余弦可直接写成 $|H(f)|\cos(2\pi ft+\arg H(f))$。
 
 ## 延时也会改变频率响应
 
-h(t)=δ(t−T) 时，H(f)=exp(−j2πfT)。所有频率的幅度都保持，频率越高相位向后转得越多。原时域只是整体晚到 T 秒，这是相位随频率线性变化的一个例子。
+$h(t)=\delta(t-T)$ 时，$H(f)=\exp(-j2\pi fT)$。所有频率的幅度都保持，频率越高相位向后转得越多。原时域只是整体晚到 T 秒，这是相位随频率线性变化的一个例子。
 
 ## 自测
 
-某频率的 |H|=1/2，输入功率为 4 W，输出功率是多少？
+某频率的 $|H|=1/2$，输入功率为 4 W，输出功率是多少？
 
 <details class="exercise">
 <summary>查看解答</summary>
 
-幅度乘 1/2，功率乘 1/4，所以输出 1 W。
+幅度乘 $\frac12$，功率乘 $\frac14$，所以输出 1 W。
 
 </details>
 

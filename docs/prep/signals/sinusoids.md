@@ -14,30 +14,38 @@ lesson: "prep-sinusoids"
 
 ## 把欧拉公式加起来和减开
 
-两支反向旋转的箭头实部相同、虚部分别取正负。取平均得到余弦，取差后除以 2j 得到正弦。实余弦因此在双边频谱中有 ±f₀ 两个分量，系数是共轭对。
+两支反向旋转的箭头实部相同、虚部分别取正负。取平均得到余弦，取差后除以 $2j$ 得到正弦。实余弦因此在双边频谱中有 $\pm f_0$ 两个分量，系数是共轭对。
 
-<pre class="equation">cosθ=(exp(jθ)+exp(−jθ))/2
-sinθ=(exp(jθ)−exp(−jθ))/(2j)</pre>
+$$
+\begin{aligned}
+\cos\theta &= \frac{\exp(j\theta)+\exp(-j\theta)}{2} \\
+\sin\theta &= \frac{\exp(j\theta)-\exp(-j\theta)}{2j}
+\end{aligned}
+$$
 
 ## 从复包络还原电波
 
-令 I、Q 是两路实数或随时间变化的实信号，f꜀ 是载波频率。用 (I+jQ) 乘载波复指数，再取实部。展开乘法时 j·j=−1，因此 Q 路在本页约定下带负号。
+令 I、Q 是两路实数或随时间变化的实信号，$f_c$ 是载波频率。用 $(I+jQ)$ 乘载波复指数，再取实部。展开乘法时 $j\cdot j=-1$，因此 Q 路在本页约定下带负号。
 
-<pre class="equation">x(t)=Re{(I(t)+jQ(t))exp(j2πf꜀t)}
-     =I(t)cos(2πf꜀t)−Q(t)sin(2πf꜀t)</pre>
+$$
+\begin{aligned}
+x(t) &= \operatorname{Re}\!\left\{(I(t)+jQ(t))\exp(j2\pi f_ct)\right\} \\
+     &= I(t)\cos(2\pi f_ct)-Q(t)\sin(2\pi f_ct)
+\end{aligned}
+$$
 
 ## 从星座点手算波形
 
-I=1、Q=1 时，复包络的模为 √2，相位为 π/4。发出的实波形是 cosθ−sinθ=√2 cos(θ+π/4)，其中 θ=2πf꜀t。星座点确定了这段载波的幅度和初始相位。
+$I=1$、$Q=1$ 时，复包络的模为 $\sqrt2$，相位为 $\pi /4$。发出的实波形是 $\cos\theta-\sin\theta=\sqrt2\cos(\theta+\pi/4)$，其中 $\theta =2\pi f_ct$。星座点确定了这段载波的幅度和初始相位。
 
 ## 自测
 
-若 I=0、Q=−2，实载波波形是什么？
+若 $I=0$、$Q=-2$，实载波波形是什么？
 
 <details class="exercise">
 <summary>查看解答</summary>
 
-代入 I cosθ−Q sinθ，得到 2sinθ。
+代入 $I \cos \theta -Q \sin \theta$，得到 $2\sin \theta$。
 
 </details>
 

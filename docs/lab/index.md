@@ -96,7 +96,7 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
             <div><dt>I 路实测噪声功率</dt><dd id="noise-i-power">—</dd></div>
             <div><dt>Q 路实测噪声功率</dt><dd id="noise-q-power">—</dd></div>
           </dl>
-          <p class="muted">复噪声总功率是两路之和。单位功率信号遇到两路方差都为 1 的噪声时，线性 SNR 为 1/2，对应 −3.01 dB。</p>
+          <p class="muted">复噪声总功率是两路之和。单位功率信号遇到两路方差都为 1 的噪声时，线性 SNR 为 $\frac12$，对应 −3.01 dB。</p>
         </div>
       </details>
       <noscript><p class="lab-hint">启用 JavaScript 后即可操作实验台、自测和矩阵。下方学习手册与教材页码可直接阅读。</p></noscript>
@@ -105,19 +105,19 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
 <section class="section" id="features" aria-labelledby="feature-title">
       <div class="section-head">
         <div><p class="section-kicker">随实验台更新</p><h2 id="feature-title">相位怎样区分整帧？</h2></div>
-        <p>先把每个接收样本的相位乘以 k，再从单位圆上平均向量。向量越一致，<var>C<sub>k</sub></var> 越接近 1。</p>
+        <p>先把每个接收样本的相位乘以 k，再从单位圆上平均向量。向量越一致，$C_k$ 越接近 1。</p>
       </div>
       <div class="feature-layout">
         <div class="paper feature-card">
           <div class="mini-heading"><h3>当前帧的相位特征</h3><span id="feature-mode" class="mono">QPSK</span></div>
           <div class="bar-list">
-            <div class="feature-row"><label for="feature-2">C<sub>2</sub></label><meter id="feature-2" min="0" max="1" value="0"></meter><output id="feature-value-2">—</output></div>
-            <div class="feature-row"><label for="feature-4">C<sub>4</sub></label><meter id="feature-4" min="0" max="1" value="0"></meter><output id="feature-value-4">—</output></div>
-            <div class="feature-row"><label for="feature-8">C<sub>8</sub></label><meter id="feature-8" min="0" max="1" value="0"></meter><output id="feature-value-8">—</output></div>
+            <div class="feature-row"><label for="feature-2">$C_2$</label><meter id="feature-2" min="0" max="1" value="0"></meter><output id="feature-value-2">—</output></div>
+            <div class="feature-row"><label for="feature-4">$C_4$</label><meter id="feature-4" min="0" max="1" value="0"></meter><output id="feature-value-4">—</output></div>
+            <div class="feature-row"><label for="feature-8">$C_8$</label><meter id="feature-8" min="0" max="1" value="0"></meter><output id="feature-value-8">—</output></div>
           </div>
           <table class="data-table feature-table">
             <caption>等概、无噪星座的总体值</caption>
-            <thead><tr><th scope="col">调制</th><th scope="col">C₂</th><th scope="col">C₄</th><th scope="col">C₈</th></tr></thead>
+            <thead><tr><th scope="col">调制</th><th scope="col">$C_2$</th><th scope="col">$C_4$</th><th scope="col">$C_8$</th></tr></thead>
             <tbody>
               <tr data-feature-order="2"><th scope="row">BPSK</th><td>1</td><td>1</td><td>1</td></tr>
               <tr data-feature-order="4" class="current"><th scope="row">QPSK</th><td>0</td><td>1</td><td>1</td></tr>
@@ -144,7 +144,7 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
         <div class="distribution-head">
           <div>
             <h3>看看很多帧会聚成什么形状</h3>
-            <p class="muted">每点是一帧，横轴 C₂，纵轴 C₄。试试把实验台的 SNR 从 15 dB 降到 −5 dB，再比较 16 和 256 个符号的帧长。</p>
+            <p class="muted">每点是一帧，横轴 $C_2$，纵轴 $C_4$。试试把实验台的 SNR 从 15 dB 降到 −5 dB，再比较 16 和 256 个符号的帧长。</p>
           </div>
           <button class="quiet-button" id="refresh-distribution" type="button">按实验台参数重画</button>
         </div>
@@ -156,7 +156,7 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
         <div class="table-wrap">
           <table class="data-table">
             <caption>每类帧特征的均值 ± 帧间标准差</caption>
-            <thead><tr><th scope="col">调制</th><th scope="col">C₂</th><th scope="col">C₄</th></tr></thead>
+            <thead><tr><th scope="col">调制</th><th scope="col">$C_2$</th><th scope="col">$C_4$</th></tr></thead>
             <tbody id="distribution-rows"></tbody>
           </table>
         </div>
@@ -171,21 +171,23 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
 
 ### 预备知识 · 复数、分贝和方差
 
-**复数是一个箭头。** I + jQ 同时存横坐标 I 和纵坐标 Q。幅度是 √(I² + Q²)，相位用 atan2(Q, I)。例如 0.6 + 0.8j 的幅度为 1，相位约 53.1°。乘 j 会逆时针旋转 90°，结果是 −0.8 + 0.6j。原点的方向未定义。
+**复数是一个箭头。** $I + jQ$ 同时存横坐标 I 和纵坐标 Q。幅度是 $\sqrt{I^2+Q^2}$，相位用 $\operatorname{atan2}(Q, I)$。例如 $0.6 + 0.8j$ 的幅度为 1，相位约 53.1°。乘 j 会逆时针旋转 90°，结果是 $-0.8 + 0.6j$。原点的方向未定义。
 
-**分贝把倍率换成加减。** 功率比用 10 log₁₀，反过来用 10<sup>dB/10</sup>。功率翻倍约加 3.01 dB，十倍加 10 dB。比较同阻抗下的电压幅度时，功率与幅度平方成正比，所以才用 20 log₁₀。
+**分贝把倍率换成加减。** 功率比用 $10\log_{10}$，反过来用 $10^{\mathrm{dB}/10}$。功率翻倍约加 3.01 dB，十倍加 10 dB。比较同阻抗下的电压幅度时，功率与幅度平方成正比，所以才用 $20\log_{10}$。
 
-**标准差衡量波动。** 先求数值与均值的差，把差平方后取平均得到方差。方差的平方根是标准差。把均值为 0、标准差为 1 的高斯随机数乘 σ，标准差就变成 σ，方差变成 σ²。
+**标准差衡量波动。** 先求数值与均值的差，把差平方后取平均得到方差。方差的平方根是标准差。把均值为 0、标准差为 1 的高斯随机数乘 σ，标准差就变成 σ，方差变成 $\sigma^2$。
 
 ### 从比特到 I/Q 星座
 
-每 b 个比特选择一个符号，M = 2<sup>b</sup>。BPSK、QPSK、8PSK 每符号分别承载 1、2、3 比特。一帧是给分类器的一段固定长度观测，同一帧采用同一种调制。无编码时，比特率 R<sub>b</sub> = bR<sub>s</sub>。
+每 b 个比特选择一个符号，$M=2^b$。BPSK、QPSK、8PSK 每符号分别承载 1、2、3 比特。一帧是给分类器的一段固定长度观测，同一帧采用同一种调制。无编码时，比特率 $R_b=bR_s$。
 
-<div class="equation">s<sub>m</sub> = exp[j(2πm/M + φ₀)] = I + jQ</div>
+$$
+s_m = \exp\!\left[j\left(\frac{2\pi m}{M} + \phi_0\right)\right] = I + jQ
+$$
 
-归一化后的 PSK 星座点在单位圆上。横向为 I，纵向为 Q。普通 atan(Q/I) 会把 (1, 1) 和 (−1, −1) 都算成 45°，而 atan2(Q, I) 能区分两者。由于不同调制可能共享某些点，项目用整帧的分布作判断。
+归一化后的 PSK 星座点在单位圆上。横向为 I，纵向为 Q。普通 $\arctan(Q/I)$ 会把 $(1, 1)$ 和 $(-1, -1)$ 都算成 45°，而 $\operatorname{atan2}(Q, I)$ 能区分两者。由于不同调制可能共享某些点，项目用整帧的分布作判断。
 
-实带通波形等于 I(t)cos(2πf<sub>c</sub>t) − Q(t)sin(2πf<sub>c</sub>t)。在一个简化例子里，I、Q 在整数个载波周期内保持常量。接收端分别乘 2cos 和 −2sin 再取平均，恢复 I 和 Q。交叉项的平均为零，cos² 和 sin² 的平均是 1/2。更一般的相干接收用混频与低通提取基带。
+实带通波形等于 $I(t)\cos(2\pi f_ct)-Q(t)\sin(2\pi f_ct)$。在一个简化例子里，I、Q 在整数个载波周期内保持常量。接收端分别乘 $2\cos(2\pi f_ct)$ 和 $-2\sin(2\pi f_ct)$ 再取平均，恢复 I 和 Q。交叉项的平均为零，$\cos^2(2\pi f_ct)$ 和 $\sin^2(2\pi f_ct)$ 的平均是 $\frac12$。更一般的相干接收用混频与低通提取基带。
 
 首版假设理想同步，直接用每符号一个复数样本作图。即使 BPSK 在初相 0° 时的发射点都在实轴，接收样本的 Q 路仍有噪声。
 
@@ -216,19 +218,21 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
 
 ### 复高斯噪声与 SNR 定标
 
-首版符号时刻模型为 r = s + n。I、Q 两路噪声是独立零均值高斯变量。用 P<sub>s</sub> 表示干净复样本的平均平方模，用 P<sub>n</sub> 表示复噪声的平均平方模，两路等方差时 P<sub>n</sub> = 2σ²。
+首版符号时刻模型为 $r = s + n$。I、Q 两路噪声是独立零均值高斯变量。用 $P_s$ 表示干净复样本的平均平方模，用 $P_n$ 表示复噪声的平均平方模，两路等方差时 $P_n=2\sigma^2$。
 
-<div class="equation">γ = 10<sup>SNR<sub>dB</sub>/10</sup> = P<sub>s</sub>/P<sub>n</sub>， σ² = P<sub>s</sub>/(2γ)</div>
+$$
+\gamma = 10^{\mathrm{SNR}_{\mathrm{dB}}/10} = \frac{P_s}{P_n}, \qquad \sigma^2 = \frac{P_s}{2\gamma}
+$$
 
 > **例题 · 目标 10 dB**
 >
-> 单位功率 PSK 有 P<sub>s</sub> = 1。先得到线性比 γ = 10，再算总噪声功率 1/10 = 0.1。两路各分 0.05，标准正态随机数各乘 √0.05 ≈ 0.2236。
+> 单位功率 PSK 有 $P_s=1$。先得到线性比 $\gamma = 10$，再算总噪声功率 $\frac1{10}=0.1$。两路各分 0.05，标准正态随机数各乘 $\sqrt{0.05}\approx 0.2236$。
 
-仿真用 10 log₁₀(Σ|s|² / Σ|r−s|²) 回算 SNR，需要知道干净符号 s。例如 200 个单位幅度符号、实测噪声能量 25，得到 10 log₁₀(200/25) ≈ 9.03 dB。对独立复 AWGN，200 符号帧的实测 SNR 标准差约为 0.31 dB。排查定标时，把多帧的信号和噪声能量分别汇总后再取比。
+仿真用 $10\log_{10}\!\left(\frac{\sum_i |s_i|^2}{\sum_i |r_i-s_i|^2}\right)$ 回算 SNR，需要知道干净符号 s。例如 200 个单位幅度符号、实测噪声能量 25，得到 $10\log_{10}(200/25)\approx 9.03\,\mathrm{dB}$。对独立复 AWGN，200 符号帧的实测 SNR 标准差约为 0.31 dB。排查定标时，把多帧的信号和噪声能量分别汇总后再取比。
 
-在单位能量正交基的判决坐标中，单路噪声方差为 N₀/2，符号 SNR 对应 E<sub>s</sub>/N₀。无编码时 E<sub>s</sub> = bE<sub>b</sub>。同设 10 dB 的 E<sub>s</sub>/N₀，BPSK、QPSK、8PSK 的 E<sub>b</sub>/N₀ 分别约为 10.00、6.99、5.23 dB。
+在单位能量正交基的判决坐标中，单路噪声方差为 $\frac{N_0}{2}$，符号 SNR 对应 $E_s/N_0$。无编码时 $E_s=bE_b$。同设 10 dB 的 $E_s/N_0$，BPSK、QPSK、8PSK 的 $E_b/N_0$ 分别约为 10.00、6.99、5.23 dB。
 
-比较性能前先固定比较口径。同一 E<sub>s</sub>/N₀ 下，高阶 PSK 的每比特能量较低、相邻点更密。在相同 E<sub>b</sub>/N₀ 下，相干格雷 QPSK 与相干 BPSK 的理论 BER 相同。
+比较性能前先固定比较口径。同一 $E_s/N_0$ 下，高阶 PSK 的每比特能量较低、相邻点更密。在相同 $E_b/N_0$ 下，相干格雷 QPSK 与相干 BPSK 的理论 BER 相同。
 
 [在实验台比较三种加噪写法](#calibration)
 
@@ -238,42 +242,44 @@ description: "改变信噪比、初相和帧长，观察 BPSK、QPSK、8PSK 星�
 
 当三种 PSK 都用单位半径且 SNR 相同，圆对称复 AWGN 使它们的接收幅度边缘分布相同。相位统计保留了星座的角间隔信息。179° 与 −179° 的方向都靠近负实轴，计算角度时可以先把角度转换成单位向量。
 
-<div class="equation">C<sub>k</sub> = |(1/N) Σ exp(jk arg r<sub>i</sub>)|</div>
+$$
+C_k = \left|\frac{1}{N}\sum_{i=1}^{N} \exp(jk\,\arg r_i)\right|
+$$
 
 先平均单位向量，再取平均向量的长度。以初相 0° 的 QPSK 为例，四个角度乘 4 得 0°、360°、720°、1080°，绕回单位圆后全指同一方向。乘 2 后有两对相反向量，四点等权时恰好抵消。
 
-有限帧中各星座点出现次数会波动。例如相位序列 0°、0°、0°、90° 给出 C₂ = |(1 + 1 + 1 − 1)/4| = 0.5。无噪时只要 k 是 M 的整数倍，即使各点出现次数不同，所有向量仍对齐，C<sub>k</sub> 精确等于 1。
+有限帧中各星座点出现次数会波动。例如相位序列 0°、0°、0°、90° 给出 $C_2=\left|\frac{1+1+1-1}{4}\right|=0.5$。无噪时只要 k 是 M 的整数倍，即使各点出现次数不同，所有向量仍对齐，$C_k$ 精确等于 1。
 
-强噪声下，相位的总体分布趋近均匀，有限帧仍会留下随机残量。若每个相位都独立均匀，对正整数 k，平均向量平方模中的交叉项期望为零，于是 C<sub>k</sub> 的均方根为 1/√N。128 符号帧约是 0.088。有限 −5 dB 时可保留部分类间差异，应比较实际特征分布。
+强噪声下，相位的总体分布趋近均匀，有限帧仍会留下随机残量。若每个相位都独立均匀，对正整数 k，平均向量平方模中的交叉项期望为零，于是 $C_k$ 的均方根为 $\frac{1}{\sqrt N}$。128 符号帧约是 0.088。有限 −5 dB 时可保留部分类间差异，应比较实际特征分布。
 
-整帧统一旋转 φ 时，向量和整体乘上模为 1 的 exp(jkφ)，因此 C<sub>k</sub> 保持原值。频偏使旋转逐符号累积，影响取决于 k、频偏和帧长。以无噪 QPSK、1,000 符号/秒、频偏 2.5 Hz 为例，乘 4 后每个符号多转 3.6°。100 个箭头均匀排成一圈，所以 C₄ 从 1 变为 0。
+整帧统一旋转 φ 时，向量和整体乘上模为 1 的 $\exp(jk\phi)$，因此 $C_k$ 保持原值。频偏使旋转逐符号累积，影响取决于 k、频偏和帧长。以无噪 QPSK、1,000 符号/秒、频偏 2.5 Hz 为例，乘 4 后每个符号多转 3.6°。100 个箭头均匀排成一圈，所以 $C_4$ 从 1 变为 0。
 
-先看第 7 版 [§7.4.3](../references/fan-7/#read-psk) 的等角星座，再看 [§3.6](../references/fan-7/#read-awgn) 图 3-5(b) 的相位分布。这里的 C₂、C₄ 来自本项目对星座相位结构的推导。
+先看第 7 版 [§7.4.3](../references/fan-7/#read-psk) 的等角星座，再看 [§3.6](../references/fan-7/#read-awgn) 图 3-5(b) 的相位分布。这里的 $C_2$、$C_4$ 来自本项目对星座相位结构的推导。
 
 ### 符号判决、SER、BER 与识别准确率
 
-已知星座、等概符号和等方差独立 AWGN 时，最优单符号判决选择欧氏距离最小的点。单位半径 MPSK 的相邻点距离是 2 sin(π/M)，判决扇区的半角是 π/M。QPSK 初相 0° 时，接收点 0.6 + 0.4j 到 1 的平方距离为 0.32，到 j 为 0.72，因此判为 1。打开实验台的「判决边界」可以看到扇区。
+已知星座、等概符号和等方差独立 AWGN 时，最优单符号判决选择欧氏距离最小的点。单位半径 MPSK 的相邻点距离是 $2\sin(\pi/M)$，判决扇区的半角是 $\pi /M$。QPSK 初相 0° 时，接收点 $0.6 + 0.4j$ 到 1 的平方距离为 0.32，到 j 为 0.72，因此判为 1。打开实验台的「判决边界」可以看到扇区。
 
 <div class="table-wrap"><table class="data-table">
   <thead><tr><th scope="col">指标</th><th scope="col">计算方法</th></tr></thead>
   <tbody><tr><th scope="row">SER</th><td>判错符号数 ÷ 发送符号总数</td></tr><tr><th scope="row">BER</th><td>判错比特数 ÷ 发送比特总数</td></tr><tr><th scope="row">调制识别准确率</th><td>猜对调制类别的帧数 ÷ 测试总帧数</td></tr></tbody>
 </table></div>
 
-发送 100 个 QPSK 符号，判错 10 个，其中 8 个错一位、2 个错两位，则 SER 是 10%，BER 是 6%。相干 BPSK 有 P<sub>b</sub> = Q(√(2E<sub>b</sub>/N₀))，Q 表示标准正态的右尾概率。相干格雷映射 QPSK 两路比特错误概率同为 p 且独立，因此 SER = 1 − (1 − p)²。
+发送 100 个 QPSK 符号，判错 10 个，其中 8 个错一位、2 个错两位，则 SER 是 10%，BER 是 6%。相干 BPSK 有 $P_b=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)$，Q 表示标准正态的右尾概率。相干格雷映射 QPSK 两路比特错误概率同为 p 且独立，因此 $\mathrm{SER}=1-(1-p)^2$。
 
-QPSK 的 2p − p² 在 p 很小时才约等于 2p。同一初相约定下，QPSK 与 8PSK 共享部分星座点，例如初相 0° 时都包含 1。噪声下单点能提供部分线索，项目用整帧累积证据。
+QPSK 的 $2p - p^2$ 在 p 很小时才约等于 $2p$。同一初相约定下，QPSK 与 8PSK 共享部分星座点，例如初相 0° 时都包含 1。噪声下单点能提供部分线索，项目用整帧累积证据。
 
 第 7 版 [§7.2.3、§7.5.3](../references/fan-7/#read-detection)。PDF 236 页图 7-50 画的是 QPSK 的符号判决区，237 页式 (7.5–33) 计算的是两路中至少一路判错的概率，按一个 QPSK 符号计数。
 
 ### KNN、数据划分与结果分析
 
-KNN 在训练帧中寻找与待识别帧特征距离最近的 k 个邻居。用手册的例子，待测帧 (0.16, 0.65) 离 BPSK (0.92, 0.83)、QPSK (0.11, 0.73)、8PSK (0.15, 0.18) 分别约 0.781、0.094、0.470。取 k = 1 时预测为 QPSK。
+KNN 在训练帧中寻找与待识别帧特征距离最近的 k 个邻居。用手册的例子，待测帧 $(0.16, 0.65)$ 离 BPSK $(0.92, 0.83)$、QPSK $(0.11, 0.73)$、8PSK $(0.15, 0.18)$ 分别约 0.781、0.094、0.470。取 $k = 1$ 时预测为 QPSK。
 
 先给每条干净符号序列或采集记录分配组 ID，再划分训练、验证、测试集。同源的不同 SNR、重复加噪和重叠窗口沿用同一个组 ID。标准化器只用训练集拟合，验证集用来选 k，测试集用来报告结果。图表注明是一个模型扫全档 SNR，还是每档使用各自的模型。
 
-三类均衡时，均匀随机猜测与始终猜某一类的期望准确率都是 1/3。类别不均衡时，始终猜多数类的准确率等于该类的占比，可同时报告总准确率和各类召回率。若高 SNR 仍接近随机猜测水平，可依次核对无噪星座、实测 SNR、标签与帧的对应、特征分布。
+三类均衡时，均匀随机猜测与始终猜某一类的期望准确率都是 $\frac13$。类别不均衡时，始终猜多数类的准确率等于该类的占比，可同时报告总准确率和各类召回率。若高 SNR 仍接近随机猜测水平，可依次核对无噪星座、实测 SNR、标签与帧的对应、特征分布。
 
-混淆矩阵的对角线加总得到判对帧数。每行对角线除以该行总数得到召回率，每列对角线除以该列总数得到精确率。要解释为什么互混，可把同一批测试帧的 C₂–C₄ 散点标在图上，检查错分点的位置。
+混淆矩阵的对角线加总得到判对帧数。每行对角线除以该行总数得到召回率，每列对角线除以该列总数得到精确率。要解释为什么互混，可把同一批测试帧的 $(C_2,C_4)$ 散点标在图上，检查错分点的位置。
 
 每档重新抽训练帧，回答的是训练和使用条件匹配时的表现。要评价同一个模型面对不同 SNR 的表现，需先固定训练条件和模型，再用各档独立的测试帧评估。
 
@@ -283,7 +289,7 @@ KNN 在训练帧中寻找与待识别帧特征距离最近的 k 个邻居。用�
 
 ### 手册里的 NumPy 实验
 
-这段代码对三种调制各生成 300 帧，比较 −5、5、15 dB 的实测 SNR，并打印 C₂、C₄ 的均值和帧间标准差。代码在不同 SNR 重用干净帧以便观察，做分类评估时按底层帧划分。
+这段代码对三种调制各生成 300 帧，比较 −5、5、15 dB 的实测 SNR，并打印 $C_2$、$C_4$ 的均值和帧间标准差。代码在不同 SNR 重用干净帧以便观察，做分类评估时按底层帧划分。
 
 <button type="button" id="copy-python" class="quiet-button">复制代码</button>
 <p class="muted" id="copy-status" role="status"></p>
@@ -333,19 +339,19 @@ for order in (2, 4, 8):                                        # M = 2, 4, 8
 
 </div>
 
-1. 打印 noise.real.var() 和 noise.imag.var()，与 σ² 比较。去掉 σ 公式分母的 2，观察实测 SNR 下降约 3.01 dB。
-2. 用 `received *= np.exp(1j * np.pi / 7)` 旋转整个接收数组，检查 C₂、C₄ 的数值。
+1. 打印 noise.real.var() 和 noise.imag.var()，与 $\sigma^2$ 比较。去掉 σ 公式分母的 2，观察实测 SNR 下降约 3.01 dB。
+2. 用 `received *= np.exp(1j * np.pi / 7)` 旋转整个接收数组，检查 $C_2$、$C_4$ 的数值。
 3. 把帧长分别设为 16 和 256，比较每档的 c2.std()、c4.std()。若符号率为 1,000 符号/秒，观测时间分别是 16 和 256 毫秒。
 
-固定种子的示例中，−5 dB 的 BPSK 仍得到 C₂ 均值约 0.156，QPSK、8PSK 约 0.08。均值能提示差异，再结合帧间波动才能判断区分难度。15 dB 下 QPSK 的 C₄ 均值约 0.881，主要反映噪声扰动。在无噪 QPSK 中，C₄ 对任意非空帧等于 1。
+固定种子的示例中，−5 dB 的 BPSK 仍得到 $C_2$ 均值约 0.156，QPSK、8PSK 约 0.08。均值能提示差异，再结合帧间波动才能判断区分难度。15 dB 下 QPSK 的 $C_4$ 均值约 0.881，主要反映噪声扰动。在无噪 QPSK 中，$C_4$ 对任意非空帧等于 1。
 
 ### 扩展阅读 · QAM、匹配滤波和同步
 
-**16QAM。** I 和 Q 各取 ±1、±3，均匀选择时总平均能量为 10，除以 √10 可归一化。它的星座有多种半径，幅度可带来额外的区分信息。
+**16QAM。** I 和 Q 各取 $\pm 1$、$\pm 3$，均匀选择时总平均能量为 10，除以 $\sqrt{10}$ 可归一化。它的星座有多种半径，幅度可带来额外的区分信息。
 
-**匹配滤波。** 对持续 T<sub>s</sub> 的模板 p(t)，取 h(t) = p*(T<sub>s</sub> − t)，在 T<sub>s</sub> 时抽样等于把接收波形与模板做相关。
+**匹配滤波。** 对持续 $T_s$ 的模板 $p(t)$，取 $h(t)=p^*(T_s-t)$，在 $T_s$ 时抽样等于把接收波形与模板做相关。
 
-**同步。** 固定相位误差带来整帧旋转，频偏 Δf 使第 i 个符号的附加旋转为 2πΔf·iT<sub>s</sub>，符号定时误差则让抽样时刻偏移。
+**同步。** 固定相位误差带来整帧旋转，频偏 $\Delta f$ 使第 i 个符号的附加旋转为 $2\pi\Delta f\,iT_s$，符号定时误差则让抽样时刻偏移。
 
 [查第 7 版扩展章节](../references/fan-7/#read-extensions)
 
@@ -357,7 +363,7 @@ for order in (2, 4, 8):                                        # M = 2, 4, 8
       <div class="paper matrix-card knn-card">
         <figure>
           <div class="knn-plane" id="knn-plane" role="img" aria-describedby="knn-caption">
-            <span class="knn-y" aria-hidden="true">C₄</span><span class="knn-x" aria-hidden="true">C₂</span>
+            <span class="knn-y" aria-hidden="true">$C_4$</span><span class="knn-x" aria-hidden="true">$C_2$</span>
             <div class="knn-grid" aria-hidden="true">
               <span class="knn-point knn-bpsk" style="--x:92%;--y:83%"></span>
               <span class="knn-point knn-qpsk" style="--x:11%;--y:73%"></span>
@@ -374,9 +380,9 @@ for order in (2, 4, 8):                                        # M = 2, 4, 8
         </figure>
         <div class="knn-controls">
           <div class="mini-heading"><h3>最近邻预测</h3><output id="knn-prediction" class="mono">QPSK</output></div>
-          <div class="field-title"><label for="knn-c2">待识别帧 C₂</label><output id="knn-value-c2" for="knn-c2">0.160</output></div>
+          <div class="field-title"><label for="knn-c2">待识别帧 $C_2$</label><output id="knn-value-c2" for="knn-c2">0.160</output></div>
           <input type="range" id="knn-c2" min="0" max="1" step="0.001" value="0.16">
-          <div class="field-title"><label for="knn-c4">待识别帧 C₄</label><output id="knn-value-c4" for="knn-c4">0.650</output></div>
+          <div class="field-title"><label for="knn-c4">待识别帧 $C_4$</label><output id="knn-value-c4" for="knn-c4">0.650</output></div>
           <input type="range" id="knn-c4" min="0" max="1" step="0.001" value="0.65">
           <dl class="knn-distances" aria-label="到三个训练帧的距离">
             <div><dt>BPSK</dt><dd id="knn-distance-0">0.781</dd></div>

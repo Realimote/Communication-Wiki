@@ -32,7 +32,7 @@ lesson: "sampling"
 
 ## 带通抽样
 
-信号只占 fL 至 fH，可在满足整数谱区分离约束时，用低于 2fH 的速率采样。常用条件为 2fH/m ≤ fₛ ≤ 2fL/(m−1)，实际要留裕量并核对谱翻转。
+信号只占 $f_L$ 至 $f_H$，可在满足整数谱区分离约束时，用低于 $2f_H$ 的速率采样。常用条件为 $\frac{2f_H}{m}\le f_s\le\frac{2f_L}{m-1}$，实际要留裕量并核对谱翻转。
 
 ## 模拟 PAM、PDM 与 PPM
 
@@ -49,7 +49,7 @@ PAM 用脉冲高度表达样值，PDM/PWM 用宽度，PPM 用位置。对平顶 
 <details class="exercise">
 <summary>查看解答</summary>
 
-折到 |3−5|=2 kHz，说明早已出现混叠。
+折到 $|3-5|=2\,\mathrm{kHz}$，说明早已出现混叠。
 
 </details>
 

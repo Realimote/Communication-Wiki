@@ -109,11 +109,12 @@ button { cursor: pointer; }
 .wiki-article > p { margin: .83rem 0; }
 .wiki-article > ul, .wiki-article > ol { padding-left: 1.35rem; margin-block: .7rem 1.05rem; }
 .wiki-article > ul > li, .wiki-article > ol > li { margin-block: .28rem; padding-left: .14rem; }
-.wiki-article > pre, .equation {
+.wiki-article > pre, .wiki-article .math-display {
   padding: .77rem .9rem; border: 1px solid var(--wiki-border); border-radius: .43rem;
   overflow-x: auto; color: #213c34; background: #edf4ef;
 }
-.equation { padding-inline: 1.1rem; font: 500 1rem/1.65 "STIX Two Text", "Cambria Math", "Noto Serif CJK SC", serif; }
+.wiki-article .math-display { margin-block: 1rem; }
+.math-display > .katex-display { margin: 0; min-width: max-content; }
 .wiki-article > table {
   width: 100%; border-collapse: collapse; table-layout: auto; font-size: .92rem;
   margin-block: .75rem 1.35rem; background: #fff;

@@ -10,11 +10,11 @@ lesson: "cyclic"
 
 ## 循环码代数
 
-长度 n 的位组对应次数&lt;n 的多项式，循环移位对应乘 x 后模 xⁿ−1。生成多项式 g(x) 整除 xⁿ−1，合法码字为 g 的倍数。
+长度 n 的位组对应次数小于 $n$ 的多项式，循环移位对应乘 x 后模 $x^n-1$。生成多项式 $g(x)$ 整除 $x^n-1$，合法码字为 g 的倍数。
 
 ## 系统编码与译码
 
-给消息乘 xⁿ⁻ᵏ，再减去除 g 的余数，得到前面保留消息、整体可整除的码字。移位寄存器可实现模除，余数给错误伴随式。缩短可省固定为零的信息坐标。
+给消息乘 $x^{n-k}$，再减去除 g 的余数，得到前面保留消息、整体可整除的码字。移位寄存器可实现模除，余数给错误伴随式。缩短可省固定为零的信息坐标。
 
 ## BCH 设计
 
@@ -22,7 +22,7 @@ lesson: "cyclic"
 
 ## RS 码
 
-在 GF(q) 上以较大字母为单位，常按在互异域元素上的低阶多项式取值构造。经典 RS 达 dmin=n−k+1，t 个错误和 e 个擦除可在 2t+e≤n−k 的条件下保证恢复。
+在 $\mathrm{GF}(q)$ 上以较大字母为单位，常按在互异域元素上的低阶多项式取值构造。经典 RS 达 $d_{\min}=n-k+1$，t 个错误和 e 个擦除可在 $2t+e\le n-k$ 的条件下保证恢复。
 
 ## 突发与交织
 
@@ -34,23 +34,23 @@ lesson: "cyclic"
 
 ## BCH 从伴随式到位置
 
-先算 Sⱼ=r(αʲ)，由其递推求低次数的误差定位多项式，再用 Chien 搜索遍历候选位置。二元码在定位点翻位，非二元 RS 还要求错误幅值。
+先算 $S_j=r(\alpha^j)$，由其递推求低次数的误差定位多项式，再用 Chien 搜索遍历候选位置。二元码在定位点翻位，非二元 RS 还要求错误幅值。
 
 ## 自测
 
-RS(255,223) 有 32 个校验符号。已知 8 个擦除时，保证还可纠几个未知符号错？
+$\mathrm{RS}(255,223)$ 有 32 个校验符号。已知 8 个擦除时，保证还可纠几个未知符号错？
 
 <details class="exercise">
 <summary>查看解答</summary>
 
-2t+8≤32，所以最多 12 个未知错。
+$2t+8\le 32$，所以最多 12 个未知错。
 
 </details>
 
 ## 教材对读
 
 - [《通信原理》第 6 版 §11.6 循环码](../../../references/fan-6/#section-11-6) · PDF 第 354 页
-- [《通信原理》第 6 版 附录 I 伽罗华域 GF(2ᵐ)](../../../references/fan-6/#section-i) · PDF 第 501 页
+- [《通信原理》第 6 版 附录 I 伽罗华域 $\mathrm{GF}(2^m)$](../../../references/fan-6/#section-i) · PDF 第 501 页
 - [Digital Communications, 5th ed. §7.9 Cyclic Codes](../../../references/proakis/#section-7-9) · PDF 第 466 页
 - [Digital Communications, 5th ed. §7.10 Bose-Chaudhuri-Hocquenghem (BCH) Codes](../../../references/proakis/#section-7-10) · PDF 第 482 页
 - [Digital Communications, 5th ed. §7.11 Reed-Solomon Codes](../../../references/proakis/#section-7-11) · PDF 第 490 页

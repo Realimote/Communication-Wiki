@@ -401,7 +401,7 @@ description: "樊昌信、曹丽娜编著。PDF 页码对应 512 页扫描版，
 
 | 节号 | 标题 | PDF 页 |
 | --- | --- | ---: |
-| <span id="section-i"></span>附录 I | [伽罗华域 GF(2ᵐ)](../../topics/information/cyclic/) | 501 |
+| <span id="section-i"></span>附录 I | [伽罗华域 $\mathrm{GF}(2^m)$](../../topics/information/cyclic/) | 501 |
 
 ## 附录 J · 英文缩写名词对照表
 

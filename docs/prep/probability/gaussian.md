@@ -14,20 +14,26 @@ lesson: "prep-gaussian"
 
 ## 钟形由两个参数确定
 
-高斯分布又称正态分布，写作 X∼N(μ,σ²)，其中 σ&gt;0。μ 移动曲线中心，σ 增大时曲线变宽、峰值降低，面积保持 1。许多小而近似独立的扰动叠加时，中心极限定理提供采用高斯近似的理由。
+高斯分布又称正态分布，写作 $X\sim\mathcal{N}(\mu,\sigma^2)$，其中 $\sigma >0$。μ 移动曲线中心，σ 增大时曲线变宽、峰值降低，面积保持 1。许多小而近似独立的扰动叠加时，中心极限定理提供采用高斯近似的理由。
 
-<pre class="equation">fₓ(x)=[1/(σ√(2π))] exp(−(x−μ)²/(2σ²))</pre>
+$$
+f_X(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+$$
 
 ## 门限怎么换算
 
-令 Z=(X−μ)/σ，得到均值 0、方差 1 的标准正态。Q(u)=P(Z&gt;u) 是从 u 向右积分的面积。利用对称性，P(X&lt;a)=Q((μ−a)/σ)。
+令 $Z=\frac{X-\mu}{\sigma}$，得到均值 0、方差 1 的标准正态。$Q(u)=P(Z>u)$ 是从 u 向右积分的面积。利用对称性，$P(X<a)=Q\!\left(\frac{\mu-a}{\sigma}\right)$。
 
-<pre class="equation">Q(u)=(1/√(2π))∫[u,∞] exp(−z²/2) dz
-P(X&gt;a)=Q((a−μ)/σ)</pre>
+$$
+\begin{aligned}
+Q(u) &= \frac{1}{\sqrt{2\pi}}\int_u^\infty \exp\!\left(-\frac{z^2}{2}\right)\,dz \\
+P(X>a) &= Q\!\left(\frac{a-\mu}{\sigma}\right)
+\end{aligned}
+$$
 
 ## 用二元判决算一次
 
-发送 +1，接收 Y=1+N，噪声 N∼N(0,0.25)。接收阈值为 0，收到负数就判错。σ=0.5，判错要求 N&lt;−1，也就是 Z&lt;−2，所以错误概率为 Q(2)≈2.28%。
+发送 +1，接收 $Y=1+N$，噪声 $N\sim\mathcal{N}(0,0.25)$。接收阈值为 0，收到负数就判错。$\sigma =0.5$，判错要求 $N<-1$，也就是 $Z<-2$，所以错误概率为 $Q(2)\approx 2.28\%$。
 
 ## 自测
 
@@ -36,7 +42,7 @@ P(X&gt;a)=Q((a−μ)/σ)</pre>
 <details class="exercise">
 <summary>查看解答</summary>
 
-Q(1)≈15.87%。标准差增大后，门限与均值相差 1 个标准差。
+$Q(1)\approx 15.87\%$。标准差增大后，门限与均值相差 1 个标准差。
 
 </details>
 

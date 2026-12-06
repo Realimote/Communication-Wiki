@@ -14,33 +14,43 @@ lesson: "prep-fourier-transform"
 
 ## 从一串谱线想到连续变量
 
-把单个脉冲每隔 T₀ 重复一次，谐波间隔是 1/T₀。逐渐增大 T₀，脉冲之间越隔越远，谱线越密。极限直觉是把求和换成对频率的积分。以下始终用 f（Hz），两式积分范围都是全实轴。
+把单个脉冲每隔 $T_0$ 重复一次，谐波间隔是 $\frac{1}{T_0}$。逐渐增大 $T_0$，脉冲之间越隔越远，谱线越密。极限直觉是把求和换成对频率的积分。以下始终用 f（Hz），两式积分范围都是全实轴。
 
-<pre class="equation">X(f)=∫ x(t)exp(−j2πft) dt
-x(t)=∫ X(f)exp(j2πft) df</pre>
+$$
+\begin{aligned}
+X(f) &= \int x(t)\exp(-j2\pi ft)\,dt \\
+x(t) &= \int X(f)\exp(j2\pi ft)\,df
+\end{aligned}
+$$
 
 ## 把矩形脉冲积分出来
 
-设 x(t) 在 [−T/2,T/2] 内为 1，其余为 0。对指数直接积分，把上下限相减，再用欧拉公式转成正弦。脉冲面积是 T，所以 f=0 处的极限为 T。
+设 $x(t)$ 在 $[-T/2,T/2]$ 内为 1，其余为 0。对指数直接积分，把上下限相减，再用欧拉公式转成正弦。脉冲面积是 T，所以 $f=0$ 处的极限为 T。
 
-<pre class="equation">X(f)=∫[−T/2,T/2] exp(−j2πft) dt
-    =sin(πfT)/(πf)=T·sinc(fT)
-sinc(u)=sin(πu)/(πu)，sinc(0)=1</pre>
+$$
+\begin{aligned}
+X(f) &= \int_{-T/2}^{T/2} \exp(-j2\pi ft)\,dt \\
+     &= \frac{\sin(\pi fT)}{\pi f} = T\operatorname{sinc}(fT) \\
+\operatorname{sinc}(u) &= \frac{\sin(\pi u)}{\pi u}, \quad \operatorname{sinc}(0) = 1
+\end{aligned}
+$$
 
 ## 读频谱并搬移
 
-首个正零点 f=1/T，T 减半后首零点翻倍，矩形脉冲的频谱仍有无限旁瓣。|X(f)| 是幅度谱，∫|X(f)|²df 等于有限能量信号的 ∫|x(t)|²dt。乘 exp(j2πf꜀t) 相当于在变换核里用 f−f꜀ 替代 f，所以谱整体右移 f꜀。
+首个正零点 $f=\frac{1}{T}$，T 减半后首零点翻倍，矩形脉冲的频谱仍有无限旁瓣。$|X(f)|$ 是幅度谱，$\int |X(f)|^2\,df$ 等于有限能量信号的 $\int |x(t)|^2\,dt$。乘 $\exp(j2\pi f_ct)$ 相当于在变换核里用 $f-f_c$ 替代 f，所以谱整体右移 $f_c$。
 
-<pre class="equation">x(t)·exp(j2πf꜀t) 对应 X(f−f꜀)</pre>
+$$
+x(t)\exp(j2\pi f_ct)\ \longleftrightarrow\ X(f-f_c)
+$$
 
 ## 自测
 
-把 1 ms 宽的单位幅度矩形脉冲缩成 0.5 ms，首个正零点和 X(0) 如何变？
+把 1 ms 宽的单位幅度矩形脉冲缩成 0.5 ms，首个正零点和 $X(0)$ 如何变？
 
 <details class="exercise">
 <summary>查看解答</summary>
 
-首零点由 1 kHz 变为 2 kHz，X(0) 是脉冲面积，由 0.001 变为 0.0005（时间用秒）。
+首零点由 1 kHz 变为 2 kHz，$X(0)$ 是脉冲面积，由 0.001 变为 0.0005（时间用秒）。
 
 </details>
 

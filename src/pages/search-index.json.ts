@@ -1,8 +1,9 @@
 import { getCollection } from 'astro:content';
+import { stripMarkdownMath } from '../lib/markdown-math.mjs';
 import { pageUrl } from '../lib/wiki';
 
 function plain(value: string) {
-  return value.replace(/<!--[^]*?-->/g, ' ')
+  return stripMarkdownMath(value).replace(/<!--[^]*?-->/g, ' ')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\\([*`])/g, '$1')

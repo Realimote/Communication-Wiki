@@ -6,7 +6,7 @@ lesson: "error-rate"
 
 # 相干接收、误码率与功率受限信号
 
-先写接收机是否已知载波相位，再选 BER 或 SER。比较时用相同的 Eᵦ/N₀、信息率与带宽口径。
+先写接收机是否已知载波相位，再选 BER 或 SER。比较时用相同的 $E_b/N_0$、信息率与带宽口径。
 
 <aside class="reading-note">
 
@@ -20,23 +20,23 @@ lesson: "error-rate"
 
 - [概率质量、概率密度与分布函数](../../../prep/probability/density/) · 用高斯曲线下面积计算误判概率
 - [高斯分布、标准化与 Q 函数](../../../prep/probability/gaussian/) · 从越界概率推导误码率
-- [白噪声、高斯白噪声与 AWGN](../../../prep/probability/white-noise/) · 从 N₀ 读出判决变量的噪声方差
+- [白噪声、高斯白噪声与 AWGN](../../../prep/probability/white-noise/) · 从 $N_0$ 读出判决变量的噪声方差
 
 ## 二进制双极性与单极性
 
-双极性为 ±√Eᵦ，等先验门限 0，BER=Q(√(2Eᵦ/N₀))。单极/OOK 有一个零点，等先验门限在两均值中间。若以平均 Eᵦ 描述，需要将非零符号能量取 2Eᵦ。
+双极性为 $\pm\sqrt{E_b}$，等先验门限 0，$\mathrm{BER}=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)$。单极/OOK 有一个零点，等先验门限在两均值中间。若以平均 $E_b$ 描述，需要将非零符号能量取 $2E_b$。
 
 ## 正交与反极性
 
-相干二进制正交信号的距离为 √(2Eᵦ)，BER=Q(√(Eᵦ/N₀))。固定每比特能量时，反极性距离更大；非相干的 FSK 和 DPSK 则要用对应能量或相位差判决模型。
+相干二进制正交信号的距离为 $\sqrt{2E_b}$，$\mathrm{BER}=Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)$。固定每比特能量时，反极性距离更大；非相干的 FSK 和 DPSK 则要用对应能量或相位差判决模型。
 
 ## M-PAM、方形 QAM
 
-等概 M-PAM 的内部点两侧都可能越界，端点只有一侧。方形 QAM 利用同方差独立 I/Q 的正确概率相乘，SER=1−P(两轴均正确)。格雷 BER≈SER/log₂M 适用于邻点错占主导时。
+等概 M-PAM 的内部点两侧都可能越界，端点只有一侧。方形 QAM 利用同方差独立 I/Q 的正确概率相乘，$\mathrm{SER}=1-P(\text{两轴均正确})$。格雷 $\mathrm{BER}\approx\frac{\mathrm{SER}}{\log_2 M}$ 适用于邻点错占主导时。
 
 ## MPSK 与 QPSK
 
-MPSK 的最小距离来自单位圆弦长。相干 Gray QPSK 的两轴比特错误独立且概率 p=Q(√(2Eᵦ/N₀))，SER=2p−p²。从教材的符号错误曲线不能推出整帧分类准确率。
+MPSK 的最小距离来自单位圆弦长。相干 Gray QPSK 的两轴比特错误独立且概率 $p=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)$，$\mathrm{SER}=2p-p^2$。从教材的符号错误曲线不能推出整帧分类准确率。
 
 ## M 维正交、双正交、单纯形
 
@@ -48,11 +48,11 @@ MPSK 的最小距离来自单位圆弦长。相干 Gray QPSK 的两轴比特错�
 
 ## 相干 M-PAM 精确 SER
 
-等概、相邻间距 d 时，端点各有一个越界方向，内部点各有两个。平均得到 2(M−1)Q(d/√(2N₀))/M，再用 Eₛ=(M²−1)d²/12 可换成 SNR。
+等概、相邻间距 d 时，端点各有一个越界方向，内部点各有两个。平均得到 $\frac{2(M-1)}{M}Q\!\left(\frac{d}{\sqrt{2N_0}}\right)$，再用 $E_s=\frac{(M^2-1)d^2}{12}$ 可换成 SNR。
 
 ## MPSK 高 SNR 近似
 
-M&gt;2 且邻区越界占主导时，Pₛ≈2Q(√(2Eₛ/N₀)sin(π/M))。BPSK 用一维精确式；QPSK 可用两轴独立的 2p−p²。
+$M>2$ 且邻区越界占主导时，$P_s\approx 2Q\!\left(\sqrt{\frac{2E_s}{N_0}}\sin\!\frac{\pi}{M}\right)$。BPSK 用一维精确式；QPSK 可用两轴独立的 $2p-p^2$。
 
 ## 自测
 
@@ -61,7 +61,7 @@ M&gt;2 且邻区越界占主导时，Pₛ≈2Q(√(2Eₛ/N₀)sin(π/M))。BPSK 
 <details class="exercise">
 <summary>查看解答</summary>
 
-1−0.99²=0.0199，BER 仍是 0.01。
+$1-0.99^2=0.0199$，BER 仍是 0.01。
 
 </details>
 

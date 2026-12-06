@@ -35,7 +35,7 @@ HDLC 用标志序列划定帧，位填充保证透明，再用 FCS 检错并按�
 <details class="exercise">
 <summary>查看解答</summary>
 
-20×3/60=1 Erlang，实际承载量还需要考虑阻塞。
+$\frac{20\times 3}{60}=1$ Erlang，实际承载量还需要考虑阻塞。
 
 </details>
 
