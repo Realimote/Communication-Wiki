@@ -1,0 +1,165 @@
+[
+  {
+    "title": "学习路线",
+    "slug": "index"
+  },
+  {
+    "title": "先修知识",
+    "slug": "prep",
+    "groups": [
+      {
+        "title": "信号与系统",
+        "pages": [
+          "prep/signals/complex",
+          "prep/signals/euler",
+          "prep/signals/sinusoids",
+          "prep/signals/fourier-series",
+          "prep/signals/fourier-transform",
+          "prep/signals/impulse",
+          "prep/signals/convolution",
+          "prep/signals/lti",
+          "prep/signals/frequency-response",
+          "prep/signals/filters",
+          "prep/signals/bandwidth",
+          "prep/signals/sampling-theorem"
+        ]
+      },
+      {
+        "title": "概率与随机过程",
+        "pages": [
+          "prep/probability/random-variable",
+          "prep/probability/density",
+          "prep/probability/moments",
+          "prep/probability/gaussian",
+          "prep/probability/correlation",
+          "prep/probability/cross-correlation",
+          "prep/probability/stationarity",
+          "prep/probability/psd",
+          "prep/probability/white-noise"
+        ]
+      },
+      {
+        "title": "信息论入门",
+        "pages": [
+          "prep/information/entropy",
+          "prep/information/mutual-information"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "通信专题",
+    "slug": "topics",
+    "groups": [
+      {
+        "title": "通信链路与数学基础",
+        "pages": [
+          "topics/signals/system",
+          "topics/signals/spectra",
+          "topics/signals/iq",
+          "topics/signals/random-variables",
+          "topics/signals/random-process",
+          "topics/signals/channels"
+        ]
+      },
+      {
+        "title": "模拟调制与数字化",
+        "pages": [
+          "topics/analog/am",
+          "topics/analog/fm",
+          "topics/analog/sampling",
+          "topics/analog/quantization",
+          "topics/analog/prediction-mux"
+        ]
+      },
+      {
+        "title": "数字调制与最佳接收",
+        "pages": [
+          "topics/modulation/psk",
+          "topics/modulation/cpfsk",
+          "topics/modulation/mod-spectrum",
+          "topics/modulation/optimum",
+          "topics/modulation/error-rate",
+          "topics/modulation/noncoherent"
+        ]
+      },
+      {
+        "title": "带限传输、均衡与同步",
+        "pages": [
+          "topics/transmission/baseband",
+          "topics/transmission/sequence",
+          "topics/transmission/equalization",
+          "topics/transmission/adaptive",
+          "topics/transmission/synchronization",
+          "topics/transmission/frame-sync"
+        ]
+      },
+      {
+        "title": "信息论与差错控制",
+        "pages": [
+          "topics/information/information",
+          "topics/information/capacity",
+          "topics/information/block",
+          "topics/information/cyclic",
+          "topics/information/convolutional",
+          "topics/information/bcjr",
+          "topics/information/turbo-ldpc",
+          "topics/information/coded-modulation"
+        ]
+      },
+      {
+        "title": "多载波与扩频",
+        "pages": [
+          "topics/multicarrier/ofdm",
+          "topics/multicarrier/allocation",
+          "topics/multicarrier/pn",
+          "topics/multicarrier/spread"
+        ]
+      },
+      {
+        "title": "多径衰落与多天线",
+        "pages": [
+          "topics/wireless/fading-models",
+          "topics/wireless/diversity",
+          "topics/wireless/fading-capacity",
+          "topics/wireless/mimo",
+          "topics/wireless/space-time"
+        ]
+      },
+      {
+        "title": "多用户与通信网",
+        "pages": [
+          "topics/networks/access",
+          "topics/networks/multiuser",
+          "topics/networks/precoding",
+          "topics/networks/telephony",
+          "topics/networks/mobile-networks"
+        ]
+      },
+      {
+        "title": "附录",
+        "pages": [
+          "topics/appendix/appendices"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "实验室",
+    "slug": "lab"
+  },
+  {
+    "title": "教材索引",
+    "slug": "references",
+    "groups": [
+      {
+        "title": "参考书与课件",
+        "pages": [
+          "references/fan-6",
+          "references/proakis",
+          "references/fan-7"
+        ]
+      }
+    ]
+  }
+]

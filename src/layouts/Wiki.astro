@@ -1,0 +1,151 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import '../styles/wiki.css';
+import { pageUrl, type loadWiki } from '../lib/wiki';
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  headings: MarkdownHeading[];
+  wiki: Awaited<ReturnType<typeof loadWiki>>;
+}
+
+const { entry, headings, wiki } = Astro.props;
+const current = wiki.sections.find(section => section.id === entry.id || entry.id.startsWith(section.id + '/'));
+const groups = current?.groups ?? [];
+const activeGroup = groups.find(group => group.pages.some(page => page.id === entry.id));
+const isHome = entry.id === 'index';
+const isLab = entry.id === 'lab';
+const isSampling = entry.data.lesson === 'prep-sampling-theorem';
+const siteName = '通信原理 Wiki';
+const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const sequence = wiki.guide.some(step => step.id === entry.id) ? wiki.guide : wiki.remaining;
+const position = sequence.findIndex(step => step.id === entry.id);
+const previous = position > 0 ? sequence[position - 1] : undefined;
+const next = position >= 0 ? sequence[position + 1] : undefined;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183930" />
+    <meta name="description" content={entry.data.description ?? entry.data.title + ' · ' + siteName} />
+    <title>{isHome ? siteName : entry.data.title + ' · ' + siteName}</title>
+    {isLab && <link rel="stylesheet" href={base + 'assets/lab.css'} />}
+  </head>
+  <body>
+    <a class="wiki-skip" href="#wiki-main">跳到正文</a>
+    <header class="wiki-header">
+      <div class="wiki-top">
+        <a class="wiki-brand" href={pageUrl('index')}>
+          <span class="wiki-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          {siteName}
+        </a>
+        <button class="wiki-search-open" type="button" aria-haspopup="dialog" data-open-search hidden>
+          <span class="wiki-search-icon" aria-hidden="true"></span>
+          搜索知识点
+          <kbd>/</kbd>
+        </button>
+      </div>
+      <nav class="wiki-tabs" aria-label="网站分区">
+        {wiki.sections.map(section =>
+          <a href={section.url} aria-current={section.id === entry.id ? 'page' : section.id === current?.id ? 'true' : undefined}>
+            {section.name}
+          </a>
+        )}
+      </nav>
+    </header>
+
+    <div class:list={['wiki-frame', { 'has-sidebar': groups.length, 'has-toc': toc.length && !isLab, 'wiki-lab': isLab }]}>
+      {current && groups.length > 0 && (
+        <aside class="wiki-sidebar">
+          <button class="wiki-nav-toggle" type="button" aria-controls="wiki-sidebar-nav" aria-expanded="false" data-toggle-nav hidden>
+            章节导航
+          </button>
+          <nav id="wiki-sidebar-nav" aria-label={current.name + '导航'}>
+            <a class="wiki-sidebar-title" href={current.url} aria-current={entry.id === current.id ? 'page' : undefined}>
+              {current.name}
+            </a>
+            {groups.map((group, index) => (
+              <details open={group === activeGroup || (!activeGroup && index === 0)}>
+                <summary>{group.title}</summary>
+                <ul>
+                  {group.pages.map(page => (
+                    <li><a href={page.url} aria-current={page.id === entry.id ? 'page' : undefined}>{page.title}</a></li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+        </aside>
+      )}
+
+      <main id="wiki-main" tabindex="-1">
+        {!isHome && (
+          <nav class="wiki-crumbs" aria-label="当前位置">
+            <a href={pageUrl('index')}>学习路线</a>
+            <span aria-hidden="true">/</span>
+            {current?.id === entry.id ? <span aria-current="page">{current.name}</span> : (
+              <>
+                <a href={current?.url}>{current?.name}</a>
+                {activeGroup && <><span aria-hidden="true">/</span><span>{activeGroup.title}</span></>}
+              </>
+            )}
+          </nav>
+        )}
+        <article class:list={['wiki-article', { 'wiki-home': isHome, 'lab-content': isLab }]}>
+          <slot />
+        </article>
+
+        {entry.data.lesson && (
+          <nav class="wiki-lesson-actions" aria-label="课程进度与顺序">
+            <button type="button" class="wiki-complete" data-lesson={entry.data.lesson} aria-pressed="false" hidden>标为已学完</button>
+            <div class="wiki-lesson-neighbors">
+              {previous && <a href={previous.url}><span>上一课</span>{previous.title}</a>}
+              <a href={next?.url ?? pageUrl('index')} class="wiki-next">
+                {next && <span>下一课</span>}{next?.title ?? '回到学习路线'}
+              </a>
+            </div>
+          </nav>
+        )}
+      </main>
+
+      {toc.length > 0 && !isLab && (
+        <aside class="wiki-toc">
+          <nav aria-label="本页目录">
+            <p>本页目录</p>
+            <ul>
+              {toc.map(heading => (
+                <li class:list={{ 'toc-subsection': heading.depth === 3 }}><a href={'#' + heading.slug}>{heading.text}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )}
+    </div>
+
+    <footer class="wiki-footer">
+      <a href={pageUrl('index')}>{siteName}</a>
+      <a href="#wiki-main">回到页首</a>
+    </footer>
+
+    <dialog class="wiki-search" aria-labelledby="wiki-search-title" data-search data-index={base + 'search-index.json'}>
+      <form method="dialog">
+        <label id="wiki-search-title" for="wiki-search-query">站内搜索</label>
+        <button type="submit">关闭</button>
+      </form>
+      <input id="wiki-search-query" type="search" placeholder="输入知识点、英文术语或教材节号" autocomplete="off" />
+      <p data-search-status role="status">输入关键词开始搜索。</p>
+      <ol data-search-results></ol>
+    </dialog>
+    {isHome && (
+      <script type="application/json" id="wiki-guide" set:html={JSON.stringify(wiki.guide).replaceAll('<', '\\u003c')} />
+    )}
+    <script src="../scripts/wiki.ts"></script>
+    {isSampling && <script is:inline type="module" src={base + 'assets/sampling.js'}></script>}
+    {isLab && <script is:inline src={base + 'assets/signal.js'} defer></script>}
+    {isLab && <script is:inline src={base + 'assets/study.js'} defer></script>}
+  </body>
+</html>
